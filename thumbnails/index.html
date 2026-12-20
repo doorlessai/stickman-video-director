@@ -74,11 +74,38 @@ textarea{resize:vertical;height:130px;line-height:1.55}
 #grid .meta span{white-space:normal}
 #grid .meta b{font-size:15px}
 @media(max-width:520px){nav{letter-spacing:.4px}#grid .meta b{font-size:14px}#grid .meta span{font-size:12px}}
-.locale{display:inline-flex;align-items:center;position:relative;flex:none;color:var(--sub);letter-spacing:normal}
-.locale svg{position:absolute;left:11px;pointer-events:none;width:17px;height:17px}
-.locale:after{content:"";position:absolute;right:13px;width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
-.locale select{appearance:none;margin:0;width:auto;max-width:100%;font-weight:600;padding:8px 31px 8px 36px;line-height:1.35;border-radius:22px;color:var(--ink);border-color:var(--line);background:transparent}
-.locale select:hover{background:#18373308;border-color:#879d96}
+.nav-actions{display:flex;align-items:center;gap:4px;margin-left:auto;max-width:100%}
+.nav-actions a{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center}
+.nav-actions a:hover,.nav-actions a:focus-visible{background:#1837330d}
+.nav-actions a svg{width:24px;height:24px}
+#repository{color:#202928}
+#community{color:#209ed8}
+.locale{position:relative;width:206px;max-width:100%;letter-spacing:normal;font-size:14px}
+.nav-actions .locale{margin-left:8px;min-width:0}
+.row .locale{max-width:calc(100% - 46px);flex:none}
+.locale-trigger{position:relative;display:flex;align-items:center;gap:10px;border:1px solid #bfccc4;border-radius:20px;width:100%;min-height:40px;line-height:1.3;font-weight:600;color:var(--ink);padding:7px 14px;white-space:nowrap}
+.locale-trigger svg{width:17px;height:17px;flex:none;color:var(--sub)}
+.locale-trigger:after{content:"";width:6px;height:6px;border:solid var(--sub);border-width:0 1.6px 1.6px 0;margin:0 2px 0 auto;transform:translateY(-2px) rotate(45deg)}
+.locale-trigger:hover{background:#18373306;border-color:#96ada1}
+.locale-trigger[aria-expanded=true]{border-radius:16px 16px 0 0;background:#fff;border-color:#bfccc4;border-bottom-color:#e5ebe6;z-index:2;outline-offset:-3px}
+.locale-trigger[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.locale-list{position:absolute;right:0;top:100%;width:100%;z-index:3;background:#fff;padding:5px;border:1px solid #bfccc4;border-top:0;border-radius:0 0 16px 16px;box-shadow:0 12px 24px -9px #102f292e,0 4px 7px -4px #102f2914;overflow-y:auto;overscroll-behavior:contain}
+.locale-list[hidden]{display:none}
+.locale-list button{display:flex;align-items:center;justify-content:space-between;text-align:left;line-height:1.35;min-height:38px;border-radius:9px;color:var(--ink);font-weight:500;padding:7px 10px;width:100%;font-size:14px;outline-offset:-2px}
+.locale-list button:hover,.locale-list button:focus-visible{background:#f5f6f2}
+.locale-list [aria-checked=true]{background:#e6f1ea;color:#184b3f;font-weight:650}
+.locale-list [aria-checked=true]:after{content:"";width:5px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translate(-3px,-1px) rotate(45deg);flex:none}
+@media(max-width:670px){
+ nav{flex-wrap:wrap;row-gap:14px}
+ .nav-actions{width:100%;justify-content:flex-end}
+ .nav-actions .locale{margin-left:auto}
+ .locale-list button{min-height:42px}
+}
+@media(max-width:360px){
+ .nav-actions{gap:2px}
+ .locale-trigger{padding-inline:10px;gap:7px}
+ .locale-list button{padding-inline:8px}
+}
 .row h2{flex:1;overflow-wrap:anywhere}
 .card,.meta b,.meta span,#desc,.fields label,header div,#tabs button{overflow-wrap:anywhere;min-width:0}
 #grid .meta span{line-height:1.4}
@@ -91,10 +118,7 @@ html:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
  nav{padding:14px 0}
  nav div{font-size:10px;letter-spacing:.8px}
  nav i{margin-right:4px}
- .locale{margin-left:auto}
- .locale select{font-size:14px;min-height:38px}
  .row h2{order:3;flex-basis:100%}
- .row .locale{margin-left:0}
  #tabs{gap:5px 12px}
  .fields label{align-content:end;display:grid;grid-template-rows:auto auto}
  .fields input,.fields select{max-width:100%}
@@ -103,12 +127,19 @@ html:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 }
 @media(max-width:370px){.pair .fields{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav><div><i>▶</i> STICKMAN VIDEO DIRECTOR</div><div class="locale"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><select id="language"></select></div></nav>
+<nav><div><i>▶</i> STICKMAN VIDEO DIRECTOR</div><div class="nav-actions">
+<a id="repository" href="https://github.com/doorlessai/stickman-video-director" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.85c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+</a>
+<a id="community" href="https://telegram.me/stickmanskill" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path fill="#fff" d="M5.1 11 17.9 6.5c.8-.3 1.2.1 1 1.1l-2 10.1c-.15.77-.68.96-1.35.51l-4.7-3.47c-.6-.44-.61-.74-.04-1.27l5-4.56c.35-.32.12-.46-.25-.22l-6.28 3.99c-.55.35-.94.38-1.55.2l-2.56-.8c-.84-.26-.84-.77-.07-1.08Z"/></svg>
+</a>
+<div class="locale"><button type="button" class="locale-trigger" id="language" aria-haspopup="menu" aria-expanded="false" aria-controls="languageList"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span></span></button><div class="locale-list" id="languageList" role="menu" hidden></div></div></div></nav>
 <header><div><h1 id="title"></h1><p id="intro"></p></div></header>
 <div class="filters" id="topics"></div><main id="grid"></main>
 <footer><span id="footnote"></span><b>16:9 &nbsp; / &nbsp; YOUTUBE</b></footer>
 <dialog id="detail" aria-labelledby="name">
-<div class="row"><h2 id="name"></h2><div class="locale"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><select id="detailLanguage"></select></div><button class="close">×</button></div>
+<div class="row"><h2 id="name"></h2><div class="locale"><button type="button" class="locale-trigger" id="detailLanguage" aria-haspopup="menu" aria-expanded="false" aria-controls="detailLanguageList"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span></span></button><div class="locale-list" id="detailLanguageList" role="menu" hidden></div></div><button class="close">×</button></div>
 <div class="pair"><div><a id="original" target="_blank" rel="noopener"><img id="art" alt=""></a><small id="caption"></small><p id="desc"></p>
 <div id="chooseArt"><button id="useLayout" type="button"></button><button id="useSample" type="button"></button></div>
 <div id="styling"><img id="swatch" alt="" hidden><div><b id="type"></b><small id="target"></small></div></div></div>
@@ -2685,10 +2716,7 @@ function syncAddress(){
 function render(){
   ui=strings[lang]
   document.documentElement.lang=lang==='zh'?'zh-CN':lang
-  for(const s of menus){
-    s.setAttribute('aria-label',ui.language)
-    s.value=lang
-  }
+  paintLanguages()
   document.querySelector('.close').setAttribute('aria-label',ui.close)
   const [before,after]=ui.title.split('{n}')
   const n=document.createElement('em')
@@ -2764,17 +2792,121 @@ function update(){
 for(const id of tabIds)$(id).onclick=()=>{view=id;update()}
 $('useLayout').onclick=()=>{$('cover').value='';update()}
 $('useSample').onclick=()=>{$('cover').value='example';update()}
-for(const menu of menus){
-  for(const [code,name] of Object.entries(languages)){
-    const opt=new Option(name,code)
-    opt.lang=code==='zh'?'zh-CN':code
-    menu.add(opt)
-  }
-  menu.onchange=()=>{lang=menu.value;render();syncAddress()}
+const destinations={
+  en:['GitHub repository','Telegram community'],
+  zh:['GitHub 项目仓库','Telegram 社区'],
+  ja:['GitHub リポジトリ','Telegram コミュニティ'],
+  ko:['GitHub 저장소','Telegram 커뮤니티'],
+  fr:['Dépôt GitHub','Communauté Telegram'],
+  'pt-BR':['Repositório no GitHub','Comunidade no Telegram'],
+  tr:['GitHub deposu','Telegram topluluğu'],
+  id:['Repositori GitHub','Komunitas Telegram'],
+  es:['Repositorio de GitHub','Comunidad de Telegram']
 }
+let expanded=null
+function closeLanguages(focus=false){
+  if(!expanded)return
+  const trigger=expanded
+  expanded=null
+  trigger.setAttribute('aria-expanded','false')
+  trigger.nextElementSibling.hidden=true
+  if(focus)trigger.focus({preventScroll:true})
+}
+function sizeLanguages(){
+  if(!expanded)return
+  const bottom=expanded.getBoundingClientRect().bottom
+  const boundary=expanded.closest('dialog')
+  const edge=boundary?Math.min(innerHeight,boundary.getBoundingClientRect().bottom):innerHeight
+  expanded.nextElementSibling.style.maxHeight=Math.max(48,Math.floor(edge-bottom-9))+'px'
+}
+function focusChoice(item){
+  const list=item.parentElement
+  item.focus({preventScroll:true})
+  if(item.offsetTop<list.scrollTop)list.scrollTop=item.offsetTop-5
+  if(item.offsetTop+item.offsetHeight>list.scrollTop+list.clientHeight)
+    list.scrollTop=item.offsetTop+item.offsetHeight-list.clientHeight+5
+}
+function openLanguages(trigger){
+  closeLanguages()
+  expanded=trigger
+  const list=trigger.nextElementSibling
+  list.hidden=false
+  trigger.setAttribute('aria-expanded','true')
+  sizeLanguages()
+  list.scrollTop=0
+  focusChoice(list.querySelector('[aria-checked=true]'))
+}
+function paintLanguages(){
+  closeLanguages()
+  for(const [i,id] of ['repository','community'].entries()){
+    const a=$(id)
+    a.title=destinations[lang][i]
+    a.setAttribute('aria-label',a.title)
+  }
+  for(const trigger of menus){
+    trigger.value=lang
+    trigger.querySelector('span').textContent=languages[lang]
+    trigger.setAttribute('aria-label',ui.language+' · '+languages[lang])
+    const list=trigger.nextElementSibling
+    list.setAttribute('aria-label',ui.language)
+    for(const item of list.children)item.setAttribute('aria-checked',item.value===lang)
+  }
+}
+for(const trigger of menus){
+  const list=trigger.nextElementSibling
+  for(const [code,name] of Object.entries(languages)){
+    const item=add(list,'button',name)
+    item.type='button'
+    item.value=code
+    item.lang=code==='zh'?'zh-CN':code
+    item.tabIndex=-1
+    item.setAttribute('role','menuitemradio')
+    item.onclick=()=>{
+      lang=code
+      closeLanguages(true)
+      render()
+      syncAddress()
+    }
+  }
+  trigger.onclick=()=>expanded===trigger?closeLanguages(true):openLanguages(trigger)
+  trigger.onkeydown=e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault()
+      openLanguages(trigger)
+    }
+  }
+  list.onkeydown=e=>{
+    const items=Array.from(list.children)
+    const i=items.indexOf(e.target), n=items.length
+    let index
+    if(e.key==='ArrowDown')index=(i+1)%n
+    else if(e.key==='ArrowUp')index=(i+n-1)%n
+    else if(e.key==='Home')index=0
+    else if(e.key==='End')index=n-1
+    else if(e.key==='Tab'){closeLanguages(true);return}
+    else return
+    e.preventDefault()
+    focusChoice(items[index])
+  }
+}
+function outsideLanguages(e){
+  if(expanded&&!expanded.parentElement.contains(e.target))closeLanguages()
+}
+document.addEventListener('pointerdown',outsideLanguages,true)
+document.addEventListener('focusin',outsideLanguages,true)
+document.addEventListener('keydown',e=>{
+  if(expanded&&e.key==='Escape'){
+    e.preventDefault()
+    e.stopPropagation()
+    closeLanguages(true)
+  }
+},true)
+addEventListener('resize',sizeLanguages)
+$('detail').addEventListener('scroll',sizeLanguages,{passive:true})
 document.querySelector('.close').onclick=()=>$('detail').close()
 $('detail').onclose=()=>{
   if($('detail').open)return
+  closeLanguages()
   const id=current?.id
   current=null
   syncAddress()
