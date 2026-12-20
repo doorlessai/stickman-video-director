@@ -233,6 +233,25 @@ html:lang(fr) #language .short-label:before{content:"FR"}
 html:lang(tr) #language .short-label:before{content:"TR"}
 html:lang(id) #language .short-label:before{content:"ID"}
 html:lang(es) #language .short-label:before{content:"ES"}
+html:lang(ar) h1,html:lang(ar) h1 em{letter-spacing:normal;line-height:1.4}
+html:lang(ar) .meta,html:lang(ar) .meta span{line-height:1.65}
+html:lang(ar) #brief{line-height:1.75}
+html:lang(ar) code{direction:ltr;unicode-bidi:isolate;margin:0 0 0 7px}
+html:lang(ar) .card{text-align:start}
+html:lang(ar) input:placeholder-shown{text-align:right}
+@media(max-width:510px){html:lang(ar) .pair .fields{grid-template-columns:minmax(0,1fr)}}
+html:lang(ar) #language .short-label:before{content:"عربي"}
+html:lang(ar) .nav-actions{margin-left:0;margin-right:auto}
+html:lang(ar) .nav-actions .locale{margin-left:0;margin-right:4px}
+html:lang(ar) .locale-trigger:after{margin:0 auto 0 2px}
+html:lang(ar) .locale-list{left:0;right:auto}
+html:lang(ar) .locale-list button{text-align:start}
+html:lang(ar) .sketch{transform:scaleX(-1);margin-right:0}
+@media(max-width:630px){
+ html:lang(ar) #languageList{border-radius:0 16px 16px 16px}
+ html:lang(ar) #language:after{margin:0 0 0 1px}
+ html:lang(ar) .nav-actions .locale{margin-right:0}
+}
 </style>
 <nav><div class="brand" role="img" aria-label="Stickman Video Director">
   <svg viewBox="0 0 54 52" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
@@ -249,7 +268,7 @@ html:lang(es) #language .short-label:before{content:"ES"}
     </g>
     <path d="M44 13L50 8M47 18L52 17" stroke="#e75128" stroke-width="2.9"/>
   </svg>
-  <div class="wordmark"><strong>Stickman</strong> <span>Video Director</span></div>
+  <div class="wordmark" dir="ltr" lang="en"><strong>Stickman</strong> <span>Video Director</span></div>
 </div><div class="nav-actions">
 <a id="repository" href="https://github.com/doorlessai/stickman-video-director" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
   <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.85c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
@@ -309,7 +328,7 @@ html:lang(es) #language .short-label:before{content:"ES"}
 </div>
 </header>
 <div class="filters" id="topics"></div><main id="grid"></main>
-<footer><span id="footnote"></span><b>16:9 &nbsp; / &nbsp; YOUTUBE</b></footer>
+<footer><span id="footnote"></span><b dir="ltr">16:9 &nbsp; / &nbsp; YOUTUBE</b></footer>
 <dialog id="detail" aria-labelledby="name">
 <div class="row"><h2 id="name"></h2><div class="locale"><button type="button" class="locale-trigger" id="detailLanguage" aria-haspopup="menu" aria-expanded="false" aria-controls="detailLanguageList"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span></span></button><div class="locale-list" id="detailLanguageList" role="menu" hidden></div></div><button class="close">×</button></div>
 <div class="pair"><div><a id="original" target="_blank" rel="noopener"><img id="art" alt=""></a><small id="caption"></small><p id="desc"></p>
@@ -318,9 +337,9 @@ html:lang(es) #language .short-label:before{content:"ES"}
 <div><div class="fields">
 <label><span id="vl"></span><select id="video"></select></label>
 <label><span id="cl"></span><select id="cover"></select></label>
-<label><span id="al"></span><input id="one" maxlength="120"></label>
-<label><span id="bl"></span><input id="two" maxlength="120"></label>
-</div><label id="headlineRow"><span id="hl"></span><input id="headline" maxlength="140"></label>
+<label><span id="al"></span><input dir="auto" id="one" maxlength="120"></label>
+<label><span id="bl"></span><input dir="auto" id="two" maxlength="120"></label>
+</div><label id="headlineRow"><span id="hl"></span><input dir="auto" id="headline" maxlength="140"></label>
 <div id="tabs"><button id="request" aria-pressed="true"></button><button id="prompt" aria-pressed="false"></button><button id="english" aria-pressed="false"></button></div>
 <textarea id="brief" aria-labelledby="request" readonly></textarea><small id="help"></small>
 <button class="primary" id="copy"></button><small id="note" aria-live="polite"></small></div></div>
@@ -2167,6 +2186,256 @@ html:lang(es) #language .short-label:before{content:"ES"}
     "lettering": "Letras gruesas con remates redondeados, oscuras sobre fondo claro y blanco cálido sobre fondo oscuro."
    }
   }
+ },
+ "ar-EG": {
+  "language": "اللغة",
+  "close": "إغلاق",
+  "title": "{n} قالبًا لصور يوتيوب المصغّرة",
+  "intro": "اختر توزيع العناصر وأسلوب الرسم، ثم انسخ التعليمات. سيبقى الفيديو كما هو.",
+  "foot": "اختر قالبًا لكتابة طلب ترسله إلى المهارة. هذه الصفحة تُعِدّ النص فقط.",
+  "tabs": [
+   "الكل",
+   "الصراع والاختيار",
+   "المشاعر",
+   "الغموض",
+   "التحوّل والمخاطر",
+   "الطرق والعادات"
+  ],
+  "vl": "أسلوب الفيديو",
+  "cl": "أسلوب الصورة المصغّرة",
+  "request": "طلب للمهارة",
+  "prompt": "تعليمات توليد الصورة",
+  "hl": "العنوان كما سيظهر",
+  "placeholder": "اختياري، اكتب بلغة النشر",
+  "useLayout": "التكوين فقط",
+  "useSample": "التكوين وأسلوب المثال",
+  "project": "المشروع الحالي",
+  "match": "مثل الفيديو",
+  "example": "أسلوب المثال",
+  "caption": "أسلوب المثال {style} · افتح الصورة ↖",
+  "optional": "اختياري، يُستنتج من الفيديو",
+  "video": "أسلوب المشروع الحالي",
+  "fallback": "استخدم ألوان الفيديو الأصلية وطريقة كتابة العناوين فيه.",
+  "paste": "الصق الطلب في محادثة مشروعك. هذه الصفحة تُعِدّ النص فقط.",
+  "draft": "مسودة. أكمل تفاصيل القصة والعنوان قبل توليد الصورة.",
+  "check": "استخدم صور شخصياتك مرجعًا، وراجع النص والحقائق.",
+  "copyPrompt": "نسخ التعليمات",
+  "copyRequest": "نسخ الطلب",
+  "copied": "تم النسخ. الصق النص في المحادثة.",
+  "manual": "لنسخ النص المحدد، اضغط على ⌘C أو Ctrl+C.",
+  "english": "التعليمات بالإنجليزية",
+  "start": "أنشئ صورة مصغّرة واحدة لفيديو يوتيوب بنسبة 16:9. أسلوب الفيديو هو {video}. استخدم القالب {template}.",
+  "change": "طبّق أسلوب {art} على الصورة المصغّرة وحدها.",
+  "retain": "حافظ على أسلوب الفيديو وألوانه.",
+  "exact": "اكتب العنوان التالي حرفيًا «{headline}».",
+  "auto": "اكتب بلغة النشر عنوانًا قصيرًا يثير الفضول ويعكس القصة بدقة.",
+  "end": "اجعل الخط منسجمًا مع أسلوب الرسم. استبدل كل عناصر المثال بشخصياتي وأحداث قصتي. اترك الفيديو كما هو.",
+  "format": "املأ مساحة الصورة بعرض 1280 بكسل وارتفاع 720 بكسل.",
+  "constraints": "اترك بين النص وكل حافة هامشًا لا يقل عن 5% من بُعد الصورة المقابل.",
+  "styles": {
+   "A1": "أبيض وأسود كلاسيكي",
+   "A2": "بوب حديث",
+   "A3": "كهف ما قبل التاريخ",
+   "A4": "حكايات دافئة",
+   "A5": "كرتون تاريخي",
+   "A6": "نوار كهرماني",
+   "A7": "أسلوب التحريك بالأطراف المطاطية",
+   "A8": "Studio Ghibli",
+   "A9": "عالم الفوكسل",
+   "A10": "تحريك ورقي إطارًا بإطار",
+   "B1": "رسم خطي بسيط",
+   "B2": "رسم يدوي ملوّن",
+   "B3": "تلفاز قديم",
+   "B4": "إثارة النجاة",
+   "B5": "شخصية تشرح",
+   "B6": "قصص الميمز المتحركة",
+   "B7": "مسرح البكسل",
+   "B8": "الأساطير اليونانية",
+   "B9": "تحريك السبورة البيضاء",
+   "B10": "من يوميات الحياة"
+  },
+  "cards": {
+   "T01": {
+    "name": "مواجهة غير متكافئة",
+    "slots": [
+     "الشخصية الصغيرة",
+     "الخصم العملاق"
+    ],
+    "hint": "ضع التحدي في الثلث الأيسر. على اليمين، اجعل الشخصية الصغيرة تواجه خصمًا شاهقًا على خط أرض واحد مع فراغ واضح بينهما.",
+    "lettering": "اكتب بخط أسود عريض ومضغوط، وقرّب السطور وأضف لمسة حمراء صغيرة."
+   },
+   "T02": {
+    "name": "مهمّة واحدة بطريقتين",
+    "slots": [
+     "المهمّة المشتركة",
+     "الطريقتان المختلفتان"
+    ],
+    "hint": "كرّر الشخصية بالحجم نفسه على جانبي فاصل واحد. أظهر تعدّد المطالب في جانب ونتيجة واضحة في الآخر. اترك الأعلى للمقارنة.",
+    "lettering": "استخدم خطًا هندسيًا أسود طويلًا وفاصلًا بلون سماوي ساطع."
+   },
+   "T03": {
+    "name": "الطريق مسدود",
+    "slots": [
+     "المبتدئ",
+     "العائق المادي"
+    ],
+    "hint": "أظهر الطريق ينتهي عند حاجز ضخم، والمبتدئ عند قاعدته ينظر إلى أعلى. ضع العنوان في الفراغ خلفه.",
+    "lettering": "ارسم حروفًا عاجية عريضة بفرشاة جافة على أغمق مساحة، وأبقِ فراغات الحروف واضحة."
+   },
+   "T04": {
+    "name": "مرّة أخيرة",
+    "slots": [
+     "اللحظة المألوفة",
+     "العادة التي تكشفها"
+    ],
+    "hint": "قرّب الوجه المتعب من الشيء المرتبط بالعادة ودع ضوءه ينعكس عليه. أضف دليلًا صغيرًا في الخلفية واترك في الأعلى مكانًا لسؤال قصير.",
+    "lettering": "اكتب بخط يدوي مستدير بلون كريمي وظل ناعم داكن، وميّز كلمة بأصفر دافئ."
+   },
+   "T05": {
+    "name": "دور غير متوقّع",
+    "slots": [
+     "الدور المألوف",
+     "المسؤولية المفاجئة"
+    ],
+    "hint": "ضع الشخصية في دور يسهل تمييزه على أحد الجانبين. اجعلها تمدّ نحو المشاهد أداة من القصة لا يتوقّعها في هذا الدور. اترك فوقها مساحة للسؤال.",
+    "lettering": "استخدم حروف ملصقات كريمية عريضة بحدود حبر سوداء. لوّن كلمة بالأحمر القاني وأضف حافة داخلية فاتحة."
+   },
+   "T06": {
+    "name": "رقم يثير الدهشة",
+    "slots": [
+     "الشيء المعروض",
+     "القيمة المفاجئة الموثّقة"
+    ],
+    "hint": "اربط الرقم بالشيء عبر بطاقة أو عدّاد أو شاشة. اجعل الرقم كبيرًا وواضحًا في جانب وردّ الفعل في الجانب الآخر.",
+    "lettering": "اكتب بخط مائل عريض بطابع قديم على لافتة أو سطح مضاء، وكبّر الكلمة الأهم."
+   },
+   "T07": {
+    "name": "قبل الاصطدام بثانية",
+    "slots": [
+     "ما أطلق الحركة",
+     "النتيجة الوشيكة"
+    ],
+    "hint": "جمّد المشهد قبل الاصطدام. ارسم مسارًا منحنيًا واحدًا يصل بين مصدر الحركة والجسم الطائر وهدفه المكشوف. أوضح موضع السقوط دون كشف النتيجة.",
+    "lettering": "استخدم حروفًا منتفخة مرحة بطابع قديم، وحدودًا داكنة سميكة وظلًا مزاحًا قليلًا."
+   },
+   "T08": {
+    "name": "وجهة مستحيلة",
+    "slots": [
+     "المسافر والدليل",
+     "الوجهة"
+    ],
+    "hint": "ضع المسافر ودليل الرحلة في المقدّمة، واتبع نظره قطريًا نحو مَعْلم بعيد. أظهر الطريق بينهما واترك في السماء مكانًا لعنوان مقوّس من سطرين.",
+    "lettering": "اكتب بخط سينمائي يدوي ناعم بلون أزرق مخضر داكن فوق سماء فاتحة. تجنّب الخطوط الخشنة والتسطير الأحمر."
+   },
+   "T09": {
+    "name": "أيّ طريق تختار؟",
+    "slots": [
+     "الخيار الأول",
+     "الخيار الثاني"
+    ],
+    "hint": "أظهر شخصية صغيرة من الخلف بين طريقين متساويين في الحجم. ميّز الطريقين باللون أو الملمس واترك القرار مفتوحًا ومساحة للعنوان في الأعلى.",
+    "lettering": "ابنِ الحروف من مكعّبات بارزة بواجهات مقروءة وحواف بكسلية متباينة وظلال قصيرة."
+   },
+   "T10": {
+    "name": "ما وراء السطح",
+    "slots": [
+     "السطح العادي",
+     "السرّ المخفي"
+    ],
+    "hint": "أظهر شخصية صغيرة تسحب طرفًا مائلًا من سطح عادي لتكشف جزءًا من عالم زاهي الألوان تحته. اترك أسفل الطرف مساحة خالية.",
+    "lettering": "شكّل الحروف من طبقات ورق مقصوص بألوان متباينة وحواف مرتفعة قليلًا وظل ورقي خفيف."
+   },
+   "T11": {
+    "name": "من دونه أيضًا",
+    "slots": [
+     "ما يبدو ضروريًا",
+     "الشخصية أو النتيجة"
+    ],
+    "hint": "اعزل الشيء الذي يبدو ضروريًا وضع عليه علامة شطب واضحة. أظهر الشخصية الواثقة أو النتيجة بعيدًا عنه، واترك فوق العلامة مساحة فارغة.",
+    "lettering": "اكتب بقلم أسود عريض وأضف خطًا أو كلمة واحدة بالأحمر. اترك فراغات الحروف مفتوحة وتجنّب تأثيرات التجسيم."
+   },
+   "T12": {
+    "name": "ثلاث مراحل",
+    "slots": [
+     "العنصر المتكرّر",
+     "المراحل الثلاث الفعلية"
+    ],
+    "hint": "كرّر العنصر ثلاث مرات على خط واحد مع ثبات الحجم وزاوية النظر. اجعل كل مرحلة واضحة من شكلها وحده، واقتصّ الخلفية المتكررة أولًا.",
+    "lettering": "استخدم حروفًا مستديرة مرحة بحدود داكنة، وميّز كلمة أو رقمًا موثّقًا بالبرتقالي الدافئ."
+   },
+   "T13": {
+    "name": "النقطة العمياء",
+    "slots": [
+     "النظام وحدود تغطيته",
+     "الاستثناء الخفي"
+    ],
+    "hint": "أظهر مصدرًا واحدًا ونطاق تغطيته. دع عائقًا يقطع هذا النطاق وضع العنصر المختلف في المنطقة المحجوبة. أشر إليه بسهم منحني واترك اليسار للعنوان.",
+    "lettering": "اكتب في سطرين متقاربين بخط ألعاب مائل عريض وحادّ الحواف، باللون الأبيض ولون التنبيه مع ظل قصير داكن."
+   },
+   "T14": {
+    "name": "بعينيك أنت",
+    "slots": [
+     "موقع المشاهد",
+     "الزائر غير المتوقّع"
+    ],
+    "hint": "صوّر من منظور المشاهد عبر فتحة حقيقية. اجعل شخصًا واحدًا يميل نحو العدسة وأبقِ شريطًا ضيقًا من المحيط ليظهر المكان.",
+    "lettering": "استخدم حروفًا طويلة متقاربة بملمس خشن ولون عاجي مع لون تنبيه واحد. حافظ على وضوح فراغات الحروف."
+   },
+   "T15": {
+    "name": "قبل التصحيح وبعده",
+    "slots": [
+     "الخطأ الظاهر",
+     "النتيجة بعد التصحيح"
+    ],
+    "hint": "اقسم العنصر نصفين بالحجم نفسه وحاذِ العينين أو معلمًا بارزًا. ضع الخطأ يسارًا مع علامة × والتصحيح يمينًا مع علامة ✓ بخلفيتين متباينتين. أبقِ العنوان فوق العينين.",
+    "lettering": "اكتب سطرًا علويًا بخط قصص مصوّرة مائل وعريض، بحدّ داكن وحافة ملصق فاتحة، وميّز العبارة الأهم بالأصفر."
+   },
+   "T16": {
+    "name": "تحت العدسة",
+    "slots": [
+     "الشيء في سياقه",
+     "التفصيل المراد تكبيره"
+    ],
+    "hint": "أبقِ الشيء بجوار وجه يتفاعل معه. كبّر تفصيلًا مطابقًا بعدسة ذات إطار نحاسي ومقبض خشبي مائل، ووجّه النظر إليها. اترك أسفل اليسار للسؤال دون أسهم أو دوائر حمراء أو فقاعات.",
+    "lettering": "استخدم خط قصص التحري المائل العريض بلون عاجي وحدود داكنة وكلمة واحدة بلون أصفر زاهٍ."
+   },
+   "T17": {
+    "name": "الفرصة الأخيرة",
+    "slots": [
+     "المورد المتبقّي",
+     "التحدّي التالي"
+    ],
+    "hint": "أظهر البطل الصغير في منتصف المحاولة بين حافة واضحة والهدف. بيّن ما تبقّى من المورد بعيدًا عن الحركة واترك الشريط العلوي للتحدّي.",
+    "lettering": "ارسم حروف ألعاب سميكة على شبكة بحدود متباينة وعمق بكسل واحد."
+   },
+   "T18": {
+    "name": "لحظة التلامس",
+    "slots": [
+     "سبب التحوّل",
+     "الشيء الذي يتغيّر"
+    ],
+    "hint": "اجمع شكلين كبيرين عند نقطة تماس مضيئة. أظهر التحوّل ينتشر منها واجذب النظر إليها بخلفية هادئة. ضع السؤال فوق الشيء المتغيّر.",
+    "lettering": "استخدم حروفًا كلاسيكية محفورة بالعاجي والذهبي المصقول، مع ظل عميق عند الحواف ولمعة خفيفة."
+   },
+   "T19": {
+    "name": "أين ذهب الوقت؟",
+    "slots": [
+     "المدّة المخطّط لها",
+     "دليل على مرور الوقت"
+    ],
+    "hint": "ضع الشخصية المنهمكة في نشاطها بجوار دليل واضح على مرور الوقت. كبّر المدّة التي خطّطت لها في الجانب الآخر ودع تفاصيل المكان تكشف التناقض.",
+    "lettering": "اكتب بقلم أسود عريض جدًا. أبرز الرقم أو الكلمة الأساسية وضع أسفلها عبارة أصغر وخطًا مرسومًا باليد."
+   },
+   "T20": {
+    "name": "لحظتان ومقعد فارغ",
+    "slots": [
+     "الشخص أو الشيء الغائب",
+     "لحظتان من الانتظار"
+    ],
+    "hint": "كرّر اللقطة في نصفين متجاورين مع ثبات الشخصية والمقعد والأغراض. أظهر مرور الوقت بتغيّر وضعية الجسد. إذا امتدّ الانتظار من النهار إلى الليل فاجعل النهار يسارًا والليل يمينًا، وإلا فاتبع إضاءة القصة. اترك الأعلى للعنوان.",
+    "lettering": "اكتب بخط قصص مستدير عريض، داكن فوق الجانب الفاتح وعاجي دافئ فوق الجانب الداكن."
+   }
+  }
  }
 }</script>
 <script type="application/json" id="catalog">[
@@ -2829,7 +3098,7 @@ const styles={
 const groupIds=[[1,2,3,5,9],[4,8,14,20],[6,10,13,16],[7,12,17,18],[11,15,19]]
 const imgPath=''
 const link=id=>imgPath+id+'.jpg'
-const languages={en:'English',zh:'简体中文',ja:'日本語',ko:'한국어',fr:'Français','pt-BR':'Português (Brasil)',tr:'Türkçe',id:'Bahasa Indonesia',es:'Español'}
+const languages={en:'English',zh:'简体中文',ja:'日本語',ko:'한국어',fr:'Français','pt-BR':'Português (Brasil)',tr:'Türkçe',id:'Bahasa Indonesia',es:'Español','ar-EG':'العربية'}
 const strings=JSON.parse($('translations').textContent)
 const menus=[$('language'),$('detailLanguage')]
 const tabIds=['request','prompt','english']
@@ -2888,6 +3157,7 @@ function syncAddress(){
 function render(){
   ui=strings[lang]
   document.documentElement.lang=lang==='zh'?'zh-CN':lang
+  document.documentElement.dir=lang==='ar-EG'?'rtl':'ltr'
   paintLanguages()
   document.querySelector('.close').setAttribute('aria-label',ui.close)
   const [before,after]=ui.title.split('{n}')
@@ -2955,6 +3225,7 @@ function update(){
   if(image)lines.push(type,ui.format,ui.constraints)
   $('brief').value=raw?original.prompt:lines.join('\n')
   $('brief').lang=raw?'en':document.documentElement.lang
+  $('brief').dir=raw?'ltr':document.documentElement.dir
   $('brief').setAttribute('aria-labelledby',view)
   txt('help',image?(original.pending.length?ui.draft:ui.check):ui.paste)
   for(const id of tabIds)$(id).setAttribute('aria-pressed',id===view)
@@ -2973,7 +3244,8 @@ const destinations={
   'pt-BR':['Repositório no GitHub','Comunidade no Telegram'],
   tr:['GitHub deposu','Telegram topluluğu'],
   id:['Repositori GitHub','Komunitas Telegram'],
-  es:['Repositorio de GitHub','Comunidad de Telegram']
+  es:['Repositorio de GitHub','Comunidad de Telegram'],
+  'ar-EG':['مستودع GitHub','مجتمع Telegram']
 }
 let expanded=null
 function closeLanguages(focus=false){
@@ -3031,6 +3303,7 @@ for(const trigger of menus){
     item.type='button'
     item.value=code
     item.lang=code==='zh'?'zh-CN':code
+    item.dir='auto'
     item.tabIndex=-1
     item.setAttribute('role','menuitemradio')
     item.onclick=()=>{

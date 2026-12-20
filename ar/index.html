@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stickman Video Director — فيديوهات الرجل العصوي والسبورة البيضاء</title>
+  <meta name="description" content="حوّل فكرتك إلى فيديو رسوم متحركة مع تعليق صوتي ونص على الشاشة. شاهد الأمثلة واختر من بين 20 أسلوبًا و20 قالبًا للصور المصغّرة.">
+  <link rel="canonical" href="https://doorlessai.github.io/stickman-video-director/ar/">
+  <link rel="alternate" hreflang="en" href="https://doorlessai.github.io/stickman-video-director/">
+  <link rel="alternate" hreflang="ar" href="https://doorlessai.github.io/stickman-video-director/ar/">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    header.hero {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .badge {
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.green {
+      background: var(--green-soft);
+      border-color: #bbf7d0;
+      color: var(--green);
+    }
+    .badge.blue {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      letter-spacing: normal;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 56rem;
+      margin: 0 0 1.25rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .btn.primary {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .btn:hover { opacity: 0.9; }
+    h2 {
+      font-size: 1.38rem;
+      margin: 2.5rem 0 0.85rem;
+      letter-spacing: normal;
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 0 0 0.5rem;
+    }
+    p { margin: 0.5rem 0 1rem; }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+    video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 0.5rem;
+      background: #0f172a;
+      display: block;
+      object-fit: cover;
+    }
+    .credit {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.95rem 1.1rem;
+      border-radius: 0.6rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.65rem 0 1rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+    p code, td code, li code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.65rem;
+      background: var(--surface);
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+    details p {
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+
+    body { line-height: 1.85; }
+    h1 { line-height: 1.45; }
+    h1 span { display: block; }
+    bdi { white-space: nowrap; }
+    h1 bdi { white-space: normal; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    ul { padding: 0; margin: 0; list-style: none; }
+    li a { display: block; padding: .3rem 0; }
+    li bdi { display: inline-block; width: 2.5rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badges">
+      <a class="badge blue" lang="en" hreflang="en" href="../">English</a>
+      <span class="badge green">مفتوح المصدر · MIT</span>
+      <span class="badge">20 أسلوبًا</span>
+    </div>
+    <h1><bdi>Stickman Video Director</bdi> <span>من الفكرة إلى فيلم قصير</span></h1>
+    <p class="subtitle">ابدأ بفكرة أو نص قصير. تُحوّل المهارة النص إلى مشاهد بشخصيات عصوية أو رسوم على السبورة البيضاء، وتجمع الصورة والتعليق الصوتي والنص والمؤثرات في ملف <bdi>MP4</bdi> بدقة <bdi>1080p</bdi>.</p>
+    <nav class="cta-row" aria-label="روابط سريعة">
+      <a class="btn primary" href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md">الدليل بالعربية</a>
+      <a class="btn" href="../thumbnails/#ar-EG">تصفّح قوالب الصور المصغّرة</a>
+      <a class="btn" href="#install">تثبيت المهارة</a>
+      <a class="btn" href="https://github.com/doorlessai/stickman-video-director">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section id="install">
+      <h2>جرّب أول مشهد</h2>
+      <p>ثبّت المهارة بالأمر التالي، ثم افتح مشروعك في <bdi>Claude Code</bdi> أو <bdi>Codex</bdi>.</p>
+      <pre dir="ltr"><code>npx skills add doorlessai/stickman-video-director --skill directing-stickman-videos</code></pre>
+      <p>جرّب هذا الطلب في المحادثة.</p>
+      <div class="card">اصنع فيديو مدته دقيقة يشرح كيف يتكوّن المطر، بأسلوب السبورة البيضاء <bdi>B9</bdi> وتعليق صوتي عربي. اعرض أول 20 ثانية للمراجعة قبل إكمال الفيديو.</div>
+    </section>
+    <section>
+      <h2><bdi>B9</bdi> · تحريك السبورة البيضاء</h2>
+      <div class="video-grid">
+        <div class="card">
+          <h3>عبور الفجوة</h3>
+          <video dir="ltr" controls playsinline preload="metadata" aria-label="عبور الفجوة" src="../b9/b9-bridge.mp4"></video>
+        </div>
+        <div class="card">
+          <h3>مظلّة لشخصين</h3>
+          <video dir="ltr" controls playsinline preload="metadata" aria-label="مظلّة لشخصين" src="../b9/b9-umbrella.mp4"></video>
+        </div>
+      </div>
+      <p class="credit">موسيقى الفيلمين <a dir="ltr" href="https://www.youtube.com/watch?v=lJKeIzPzrWE">Tiptoes — Myuu (Nicolas Gasparini)</a></p>
+    </section>
+    <section>
+      <h2><bdi>A10</bdi> · تحريك ورقي إطارًا بإطار</h2>
+      <div class="video-grid">
+        <div class="card">
+          <h3>حين علّق سحابة المطر</h3>
+          <video dir="ltr" controls playsinline preload="metadata" aria-label="حين علّق سحابة المطر" src="../a10/a10-paper-stop-motion-rain-cloud.mp4"></video>
+        </div>
+        <div class="card">
+          <h3>الرسالة التي طارت</h3>
+          <video dir="ltr" controls playsinline preload="metadata" aria-label="الرسالة التي طارت" src="../a10/a10-paper-stop-motion-letter.mp4"></video>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2><bdi>B10</bdi> · من يوميات الحياة</h2>
+      <div class="video-grid">
+        <div class="card">
+          <h3>ليلة معتمة</h3>
+          <video dir="ltr" controls playsinline preload="metadata" aria-label="ليلة معتمة" src="../b10/b10-dark-night.mp4"></video>
+        </div>
+        <div class="card">
+          <h3>دفء الحياة اليومية</h3>
+          <video dir="ltr" controls playsinline preload="metadata" aria-label="دفء الحياة اليومية" src="../b10/b10-warm-dinner.mp4"></video>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>اختر أسلوبًا لعرض أمثلته وتعليماته</h2>
+      <div class="video-grid">
+        <div class="card">
+          <h3>توليد الفيديو بالنماذج</h3>
+          <ul>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a1"><bdi>A1</bdi> أبيض وأسود كلاسيكي</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a2"><bdi>A2</bdi> بوب حديث</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a3"><bdi>A3</bdi> كهف ما قبل التاريخ</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a4"><bdi>A4</bdi> حكايات دافئة</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a5"><bdi>A5</bdi> كرتون تاريخي</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a6"><bdi>A6</bdi> نوار كهرماني</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a7"><bdi>A7</bdi> أسلوب التحريك بالأطراف المطاطية</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a8"><bdi>A8</bdi> Studio Ghibli</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a9"><bdi>A9</bdi> عالم الفوكسل</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#a10"><bdi>A10</bdi> تحريك ورقي إطارًا بإطار</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>تحريك المشاهد برمجيًا</h3>
+          <ul>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b1"><bdi>B1</bdi> رسم خطي بسيط</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b2"><bdi>B2</bdi> رسم يدوي ملوّن</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b3"><bdi>B3</bdi> تلفاز قديم</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b4"><bdi>B4</bdi> إثارة النجاة</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b5"><bdi>B5</bdi> شخصية تشرح</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b6"><bdi>B6</bdi> قصص الميمز المتحركة</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b7"><bdi>B7</bdi> مسرح البكسل</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b8"><bdi>B8</bdi> الأساطير اليونانية</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b9"><bdi>B9</bdi> تحريك السبورة البيضاء</a></li>
+          <li><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md#b10"><bdi>B10</bdi> من يوميات الحياة</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>أسئلة شائعة</h2>
+      <details><summary>هل تُنتج كل الفيديوهات محليًا؟</summary><p>تستخدم المجموعة <bdi>A</bdi> نماذج لتوليد الفيديو، بينما تحرّك المجموعة <bdi>B</bdi> المشاهد محليًا باستخدام <bdi>FFmpeg</bdi>. يمكن رسم مشاهد <bdi>B3</bdi> و<bdi>B7</bdi> و<bdi>B9</bdi> بالكامل بالكود.</p></details>
+      <details><summary>ما تكلفة الإنتاج؟</summary><p>المهارة مجانية بموجب ترخيص <bdi>MIT</bdi>. قد تتقاضى خدمات توليد الفيديو والصور والتعليق الصوتي رسومًا وفقًا للخدمة التي تختارها.</p></details>
+      <details><summary>هل يغيّر اختيار الصورة المصغّرة أسلوب الفيديو؟</summary><p>لا. اختر واحدًا من <a href="../thumbnails/#ar-EG">20 قالبًا</a> ثم انسخ الطلب إلى محادثة مشروعك. يمكنك اختيار أسلوب مختلف للصورة المصغّرة وحدها.</p></details>
+    </section>
+  </main>
+  <footer><a href="https://github.com/doorlessai/stickman-video-director/blob/main/docs/i18n/README.ar-EG.md">الدليل بالعربية</a> · <a href="https://github.com/doorlessai/stickman-video-director">GitHub</a> · <a href="../" lang="en" hreflang="en">English</a></footer>
+</body>
+</html>
