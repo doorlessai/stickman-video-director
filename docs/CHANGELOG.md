@@ -6,6 +6,10 @@
 >
 > Older entries keep the mode names used at the time: **A · Director** is now **A · Model Engine**, and **B · Autopilot** is now **B · Code Engine**.
 
+## 2026-12-26 — A6 caption encoding
+
+- A6 finishing now reads the JSON configuration and writes `captions.srt` in UTF-8 so captions keep their original characters on Windows systems with other default encodings.
+
 ## 2026-12-24 — Gemini narration
 
 - The speech adapter saves complete WAV responses unchanged and still adds a WAV header to raw PCM. It checks the `.wav` output extension before sending a request. Thanks to @ZERLB for reporting both problems and comparing responses from two models in [#211](https://github.com/doorlessai/stickman-video-director/pull/211).
