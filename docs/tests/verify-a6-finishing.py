@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Offline renderer behavior checks with disposable synthetic media; no API calls."""
 import copy
+from functools import partialmethod
 import importlib.util
 import json
 from pathlib import Path
 import subprocess
 import tempfile
+from unittest.mock import patch
 
 root = Path(__file__).resolve().parents[2]
 path = root / 'skills/directing-stickman-videos/scripts/a6_finish.py'
@@ -21,12 +23,14 @@ with tempfile.TemporaryDirectory(prefix='a6-finish-test-') as name:
     subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i',
                     'sine=frequency=440:duration=2', '-c:a', 'aac',
                     str(tmp / 'mix.m4a')], check=True)
-    cfg = {'picture': 'picture.mp4', 'audio': 'mix.m4a', 'script': 'Go go now.',
+    font = root / 'skills/directing-stickman-videos/assets/fonts/Anton.ttf'
+    cfg = {'picture': 'picture.mp4', 'audio': 'mix.m4a', 'script': 'Go go José!',
+           'caption_font': str(font), 'title_font': str(font),
            'title': ['WHAT IF', 'TIME STOPPED?'],
-           'cues': [{'start': 0, 'end': 2, 'text': 'GO GO NOW.'}],
+           'cues': [{'start': 0, 'end': 2, 'text': 'Go go José!'}],
            'words': [{'start': 0, 'end': .5, 'word': 'Go'},
                      {'start': .5, 'end': 1, 'word': 'go'},
-                     {'start': 1, 'end': 1.7, 'word': 'now.'}]}
+                     {'start': 1, 'end': 1.7, 'word': 'José!'}]}
     config = tmp / 'config.json'
     config.write_text(json.dumps(cfg))
     assert module.render(config, validate_only=True)['validated']
@@ -49,9 +53,8 @@ with tempfile.TemporaryDirectory(prefix='a6-finish-test-') as name:
         pass
     else:
         raise AssertionError('Missing narration accepted')
-    config.write_text(json.dumps(cfg))
+    config.write_text(json.dumps(cfg, ensure_ascii=False), encoding='utf-8')
     # Repeated GO must highlight one positional token, not both occurrences.
-    font = Path('/System/Library/Fonts/Supplemental/Impact.ttf')
     first = module.caption_layer('GO GO NOW.', 0, 360, 640, font)
     second = module.caption_layer('GO GO NOW.', 1, 360, 640, font)
     amber1 = {x for x in range(360) for y in range(first.height)
@@ -59,11 +62,15 @@ with tempfile.TemporaryDirectory(prefix='a6-finish-test-') as name:
     amber2 = {x for x in range(360) for y in range(second.height)
               if second.getpixel((x, y))[:3] == (255, 203, 74)}
     assert amber1 and amber2 and max(amber1) < min(amber2)
-    result = module.render(config, tmp / 'final')
+    # Simulate Windows defaults even when Python runs in UTF-8 mode.
+    with patch.object(Path, 'read_text', partialmethod(Path.read_text, encoding='cp1252')), \
+         patch.object(Path, 'write_text', partialmethod(Path.write_text, encoding='cp1252')):
+        assert module.prepare(config)[0]['script'] == cfg['script']
+        result = module.render(config, tmp / 'final')
     manifest = json.loads((tmp / 'final/manifest.json').read_text())
     assert result['decode_pass'] and result['audio_packets_copied']
     assert manifest['creator_watermark'] is False and manifest['generation_calls'] == 0
-    assert 'GO GO NOW.' in (tmp / 'final/captions.srt').read_text()
+    assert 'GO GO JOSÉ!' in (tmp / 'final/captions.srt').read_text(encoding='utf-8')
     try:
         module.render(config, tmp / 'final')
     except ValueError:
