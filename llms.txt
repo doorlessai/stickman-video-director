@@ -17,6 +17,20 @@
 - [Is there a free alternative to Videotok or Revid for stickman videos?](https://doorlessai.github.io/stickman-video-director/alternatives/)
 - [做火柴人视频，有哪些免费的 Videotok 或 Revid 平替？](https://doorlessai.github.io/stickman-video-director/zh/alternatives/)
 
+- [Resources](https://doorlessai.github.io/stickman-video-director/resources/)
+- [How do I turn my script into a stickman animation?](https://doorlessai.github.io/stickman-video-director/guides/script-to-stickman/)
+- [Can I make a stickman video without a paid video API?](https://doorlessai.github.io/stickman-video-director/guides/open-source-stickman/)
+- [How do I keep a stick figure consistent across scenes?](https://doorlessai.github.io/stickman-video-director/guides/consistent-characters/)
+- [How do I adapt a stickman story for YouTube Shorts?](https://doorlessai.github.io/stickman-video-director/guides/stickman-shorts/)
+- [Can I change the thumbnail without remaking my video?](https://doorlessai.github.io/stickman-video-director/guides/youtube-thumbnail/)
+- [资源库](https://doorlessai.github.io/stickman-video-director/zh/resources/)
+- [中文指南](https://doorlessai.github.io/stickman-video-director/zh/guides/)
+- [有了脚本 怎么做成火柴人动画](https://doorlessai.github.io/stickman-video-director/zh/guides/script-to-stickman/)
+- [不用付费视频 API 能做火柴人视频吗](https://doorlessai.github.io/stickman-video-director/zh/guides/open-source-stickman/)
+- [怎么让不同镜头里的火柴人像同一个人](https://doorlessai.github.io/stickman-video-director/zh/guides/consistent-characters/)
+- [火柴人横屏故事怎么改成竖屏 Shorts](https://doorlessai.github.io/stickman-video-director/zh/guides/stickman-shorts/)
+- [怎么单独换封面 保留原视频](https://doorlessai.github.io/stickman-video-director/zh/guides/youtube-thumbnail/)
+
 ## Capabilities and limits
 
 - Can I make a faceless YouTube video from a script? Yes. Give a coding agent your script and choose B9 for whiteboard drawing or B1 for character-led stories. Use the local Code Engine to render a narrated and captioned MP4.
